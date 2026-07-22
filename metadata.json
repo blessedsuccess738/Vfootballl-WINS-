@@ -1,0 +1,6 @@
+{
+  "name": "VFOOTBALL WINS",
+  "description": "Production-grade Telegram Bot backend, real-time prediction engine, and admin control dashboard for virtual football statistics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
