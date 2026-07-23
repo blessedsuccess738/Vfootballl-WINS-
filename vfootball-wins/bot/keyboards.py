@@ -6,7 +6,7 @@ def get_main_menu_keyboard() -> ReplyKeyboardMarkup:
         [KeyboardButton(text="⚽ Predictor"), KeyboardButton(text="📊 History")],
         [KeyboardButton(text="📊 Results History"), KeyboardButton(text="💎 Premium")],
         [KeyboardButton(text="👤 Profile"), KeyboardButton(text="⚙ Settings")],
-        [KeyboardButton(text="📞 Support")]
+        [KeyboardButton(text="🔗 SportyBet Portal"), KeyboardButton(text="📞 Support")]
     ]
     return ReplyKeyboardMarkup(
         keyboard=keyboard,
@@ -14,6 +14,24 @@ def get_main_menu_keyboard() -> ReplyKeyboardMarkup:
         persistent=True,
         input_field_placeholder="Choose an option..."
     )
+
+def get_sportybet_inline_keyboard() -> InlineKeyboardMarkup:
+    """Returns inline buttons for quick SportyBet navigation, login, and Virtuals."""
+    keyboard = [
+        [
+            InlineKeyboardButton(text="🔑 SportyBet Login", url="https://www.sportybet.com/ng/m/my_profile/login"),
+            InlineKeyboardButton(text="⚽ SportyBet Virtuals", url="https://www.sportybet.com/ng/sport/football/virtuals")
+        ],
+        [
+            InlineKeyboardButton(text="🇳🇬 SportyBet Nigeria", url="https://www.sportybet.com/ng/"),
+            InlineKeyboardButton(text="🇰🇪 SportyBet Kenya", url="https://www.sportybet.com/ke/")
+        ],
+        [
+            InlineKeyboardButton(text="🇬🇭 SportyBet Ghana", url="https://www.sportybet.com/gh/"),
+            InlineKeyboardButton(text="🇺🇬 SportyBet Uganda", url="https://www.sportybet.com/ug/")
+        ]
+    ]
+    return InlineKeyboardMarkup(inline_keyboard=keyboard)
 
 def get_force_join_keyboard(channel_username: str) -> InlineKeyboardMarkup:
     """Returns the inline keyboard forcing user to join the required channel."""

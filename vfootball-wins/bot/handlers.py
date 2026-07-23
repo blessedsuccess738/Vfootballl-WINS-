@@ -10,7 +10,7 @@ from database.queries import (
     get_or_create_user, get_user_by_id, get_user_predictions,
     get_system_setting, create_system_log, update_premium_status
 )
-from bot.keyboards import get_main_menu_keyboard, get_force_join_keyboard
+from bot.keyboards import get_main_menu_keyboard, get_force_join_keyboard, get_sportybet_inline_keyboard
 from bot.messages import (
     START_WELCOME_MESSAGE, FORCE_JOIN_MESSAGE, PROFILE_TEMPLATE,
     PREMIUM_INFO_MESSAGE, SUPPORT_MESSAGE, PREDICTION_GENERATION_MESSAGE
@@ -136,7 +136,7 @@ async def handle_predictor(message: Message, bot: Bot):
         prediction_result = await prediction_engine.generate_live_prediction(session, telegram_id, user.premium_status if user else False)
         
         await bot.delete_message(chat_id=telegram_id, message_id=status_msg.message_id)
-        await message.answer(prediction_result, parse_mode="HTML")
+        await message.answer(prediction_result, parse_mode="HTML", reply_markup=get_sportybet_inline_keyboard())
 
 @router.message(F.text == "📊 History")
 async def handle_history(message: Message, bot: Bot):
@@ -227,6 +227,16 @@ async def handle_premium(message: Message):
 async def handle_support(message: Message):
     telegram_id = message.from_user.id
     await message.answer(SUPPORT_MESSAGE.format(telegram_id=telegram_id), parse_mode="HTML")
+
+@router.message(F.text == "🔗 SportyBet Portal")
+async def handle_sportybet_portal(message: Message):
+    await message.answer(
+        "<b>🔗 SPORTYBET QUICK-BET & PORTAL LINKS 🔗</b>\n\n"
+        "Welcome to the quick-access SportyBet panel. Use the buttons below to directly login, view live Virtual Football streams, or access localized portals for Nigeria, Kenya, Ghana, and Uganda.\n\n"
+        "💡 <i>Tip: Logging in via the official portal link ensures your session remains synchronized with our live odds engine.</i>",
+        parse_mode="HTML",
+        reply_markup=get_sportybet_inline_keyboard()
+    )
 
 @router.message(F.text == "⚙ Settings")
 async def handle_settings(message: Message):

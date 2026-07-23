@@ -3,7 +3,7 @@ import json
 import logging
 from typing import Dict, Any
 from sqlalchemy.ext.asyncio import AsyncSession
-from google import genai
+import google.generativeai as genai
 from config import settings
 from database.models import Prediction, User
 
@@ -81,8 +81,9 @@ class PredictionEngine:
         ai_analysis = ""
         if settings.GEMINI_API_KEY and settings.GEMINI_API_KEY != "your_gemini_api_key_here":
             try:
-                # Initialize Gemini client as per @google/genai guidelines
-                client = genai.Client(api_key=settings.GEMINI_API_KEY)
+                # Initialize Gemini client as per google-generativeai guidelines
+                genai.configure(api_key=settings.GEMINI_API_KEY)
+                model = genai.GenerativeModel("gemini-1.5-flash")
                 prompt = (
                     f"You are a professional Virtual Football analysis engine. "
                     f"Analyze previous SportyBet results feed before the game: "
@@ -93,10 +94,7 @@ class PredictionEngine:
                     f"Include football jargon like tactical formations, simulated possession bias, or high-pressing defense. "
                     f"Make it look like a highly credible mathematical report. Output ONLY the analysis paragraphs, no greetings."
                 )
-                response = client.models.generateContent(
-                    model="gemini-3.6-flash",
-                    contents=prompt
-                )
+                response = model.generate_content(prompt)
                 if response and response.text:
                     ai_analysis = response.text.strip()
             except Exception as ex:
